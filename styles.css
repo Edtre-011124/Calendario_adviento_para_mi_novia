@@ -1,0 +1,363 @@
+:root {
+  --bg-dark: #0f1c18;
+  --card-locked: #1a2e28;
+  --card-unlocked: #8b1e24;
+  --card-opened: #243b34;
+  --gold: #e5b84b;
+  --gold-light: #ffe08a;
+  --text-light: #f8f5f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #183029 0%, var(--bg-dark) 100%);
+  color: var(--text-light);
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  opacity: 0.85;
+  font-size: 1.05rem;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 1rem;
+}
+
+.day-card {
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(229, 184, 75, 0.25);
+  user-select: none;
+}
+
+.day-card.locked {
+  background-color: var(--card-locked);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.day-card.unlocked {
+  background: linear-gradient(145deg, #a32229, var(--card-unlocked));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.day-card.unlocked:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(229, 184, 75, 0.25);
+}
+
+.day-card.opened {
+  background-color: var(--card-opened);
+  border-color: var(--gold);
+}
+
+.day-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.day-status {
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+  opacity: 0.9;
+}
+
+/* Sorpresa del 25 */
+.christmas-surprise {
+  margin-top: 3rem;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.surprise-card {
+  background: linear-gradient(135deg, #2b1316 0%, #1d2e28 100%);
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 0 35px rgba(229, 184, 75, 0.25);
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(229, 184, 75, 0.15);
+  color: var(--gold-light);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.surprise-card h2 {
+  font-size: 1.9rem;
+  color: var(--gold-light);
+  margin-bottom: 0.75rem;
+}
+
+.btn-gold {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, var(--gold), #c9972c);
+  color: #1a1205;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-gold:hover {
+  transform: scale(1.05);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 12, 10, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: #162923;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+  text-align: center;
+  animation: popIn 0.3s ease;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.modal-day {
+  color: var(--gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+}
+
+.modal-content h2 {
+  margin: 0.5rem 0 1rem;
+  color: var(--gold-light);
+}
+
+.modal-body {
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.modal-body img {
+  max-width: 100%;
+  max-height: 55vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilo cálido romántico para el Día 2 (1er mes) */
+.modal-content.tema-mes-2 {
+  background: linear-gradient(160deg, #3b1726 0%, #1c1922 100%);
+  border: 2px solid #ff9ebb;
+  box-shadow: 0 0 35px rgba(255, 138, 171, 0.35);
+}
+
+.modal-content.tema-mes-2 .modal-day,
+.modal-content.tema-mes-2 h2 {
+  color: #ffc2d4;
+}
+
+.day-card.dia-2-especial.unlocked {
+  background: linear-gradient(145deg, #c93b66, #7a1c3a);
+  border-color: #ffb3c6;
+}
+
+.day-card.dia-2-especial.opened {
+  background: linear-gradient(145deg, #7d2542, #381322);
+  border-color: #ffb3c6;
+}
+
+/* Estilo especial morado para el Día 21 */
+.modal-content.tema-morado-21 {
+  background: linear-gradient(160deg, #2b1447 0%, #190c2b 100%);
+  border: 2px solid #d89eff;
+  box-shadow: 0 0 35px rgba(186, 104, 255, 0.35);
+}
+
+.modal-content.tema-morado-21 .modal-day,
+.modal-content.tema-morado-21 h2 {
+  color: #f0ceff;
+}
+
+.day-card.dia-21-especial.unlocked {
+  background: linear-gradient(145deg, #8e37d7, #4d177a);
+  border-color: #e2b8ff;
+}
+
+.day-card.dia-21-especial.opened {
+  background: linear-gradient(145deg, #5c248c, #2d1147);
+  border-color: #e2b8ff;
+}
+
+/* Capa de celebración (Día 2 y Día 21) */
+.celebracion-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 150;
+}
+
+.corazon-pieza {
+  position: absolute;
+  bottom: -40px;
+  font-size: var(--tamano, 22px);
+  opacity: 0;
+  filter: drop-shadow(0 4px 10px rgba(255, 138, 171, 0.35));
+  animation: subirCorazon var(--duracion, 4s) ease-out forwards;
+}
+
+.confeti-pieza {
+  position: absolute;
+  top: -16px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  opacity: 0.95;
+  animation: caerConfeti var(--duracion, 3.2s) linear forwards;
+}
+
+.globo-pieza {
+  position: absolute;
+  bottom: -90px;
+  width: 34px;
+  height: 42px;
+  border-radius: 50% 50% 45% 45%;
+  opacity: 0.92;
+  animation: subirGlobo var(--duracion, 4.2s) ease-in forwards;
+}
+
+.globo-pieza::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes subirCorazon {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-48vh) translateX(12px) scale(1.05);
+  }
+  100% {
+    transform: translateY(-105vh) translateX(-10px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes caerConfeti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@keyframes subirGlobo {
+  0% {
+    transform: translateY(0) translateX(0) rotate(-4deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-52vh) translateX(14px) rotate(4deg);
+  }
+  100% {
+    transform: translateY(-115vh) translateX(-12px) rotate(-3deg);
+    opacity: 0;
+  }
+}
