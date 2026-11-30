@@ -4,7 +4,7 @@
 // Cambia a `false` antes de enviárselo a tu pareja para que respete las fechas reales
 const MODO_PRUEBA = false; 
 // Si MODO_PRUEBA es true, simula qué día de diciembre es (1 al 25)
-const DIA_SIMULADO = 2; 
+const DIA_SIMULADO = ; 
 const ANIO_OBJETIVO = 2026;
 
 // Contenido de los días 1 al 24 + el 25 (sorpresa final)
